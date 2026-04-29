@@ -1,0 +1,212 @@
+/* =============================================
+   GENERAL RESET & BASE STYLES
+   ============================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fdf6f0;
+  color: #4a4a4a;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  color: #e07a5f;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: #9a8c98;
+  font-style: italic;
+}
+
+/* =============================================
+   RECIPE CARDS GRID
+   2 cards per row. Drops to 1 on small screens.
+   To add more cards, paste a new .recipe-card
+   block inside #recipes-container in index.html.
+   ============================================= */
+#recipes-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Single column on mobile */
+@media (max-width: 620px) {
+  #recipes-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =============================================
+   FLIP CARD
+   Each card has a front (image + name) and a
+   back (full recipe). JavaScript adds the class
+   "flipped" on click, which triggers the rotation.
+   ============================================= */
+.recipe-card {
+  height: 460px;
+  cursor: pointer;
+  perspective: 1200px; /* gives the 3D flip its depth */
+}
+
+/* The inner div is what actually rotates */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s ease;
+  transform-style: preserve-3d; /* children live in 3D space */
+}
+
+/* JS adds this class on click → card flips */
+.recipe-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Shared styles for both faces */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  backface-visibility: hidden; /* hide the face that is rotated away */
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+}
+
+/* ---- FRONT FACE ---- */
+.card-front {
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Recipe photo — replace the placeholder div with an <img> when ready */
+.card-front .recipe-img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 22px 22px 0 0;
+}
+
+/* Shown when there is no photo yet */
+.card-front .img-placeholder {
+  width: 100%;
+  height: 270px;
+  background: linear-gradient(135deg, #fde8d8, #fcd5b5);
+  border-radius: 22px 22px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+}
+
+.card-front h2 {
+  font-size: 1.45rem;
+  color: #e07a5f;
+  margin-top: 20px;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.card-front .contributor {
+  font-size: 0.88rem;
+  color: #ffffff;
+  background-color: #e07a5f;
+  border-radius: 20px;
+  padding: 4px 14px;
+  margin-top: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.card-front .flip-hint {
+  font-size: 0.82rem;
+  color: #b5b3c1;
+  margin-top: 8px;
+}
+
+/* ---- BACK FACE ---- */
+.card-back {
+  background-color: #fffbf7;
+  border-top: 5px solid #f2cc8f;
+  transform: rotateY(180deg); /* starts pre-rotated so it's hidden */
+  padding: 24px 28px;
+  overflow-y: auto;           /* scroll if content is long */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-back h2 {
+  font-size: 1.35rem;
+  color: #e07a5f;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.card-back p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #5c5c5c;
+}
+
+.card-back p strong {
+  color: #3d405b;
+}
+
+/* Secret tip gets a soft green background */
+.card-back .secret-tip {
+  background-color: #f0f7da;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.card-back .flip-hint {
+  font-size: 0.8rem;
+  color: #b5b3c1;
+  text-align: center;
+  margin-top: auto; /* sticks to the bottom of the card */
+}
+
+/* Hover lift on the wrapper — IMPORTANT: never put filter/opacity
+   on .recipe-card itself because it breaks transform-style: preserve-3d */
+.card-wrapper {
+  transition: transform 0.2s ease;
+}
+
+.card-wrapper:hover {
+  transform: translateY(-6px);
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  text-align: center;
+  margin-top: 60px;
+  font-size: 0.9rem;
+  color: #b5b3c1;
+}
