@@ -1,0 +1,61 @@
+# =============================================
+# PR Description Check
+#
+# This workflow runs on every pull request and
+# makes sure the PR has a meaningful description.
+#
+# Rules:
+#   - PR description must NOT be empty
+#   - PR description must be at least 20 characters long
+# =============================================
+
+name: PR Description Check
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+jobs:
+  check-pr-description:
+    name: Check PR has a description
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify PR description is not empty or too short
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          echo "🔍 Checking PR description..."
+
+          # Remove leading/trailing whitespace from the description
+          DESCRIPTION=$(echo "$PR_BODY" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+
+          # Check if the description is empty
+          if [ -z "$DESCRIPTION" ]; then
+            echo ""
+            echo "❌ ERROR: Your PR description is empty!"
+            echo ""
+            echo "👉 Please edit your PR and add a description that explains:"
+            echo "   - What recipe you added"
+            echo "   - Any notes for your teammates"
+            echo ""
+            exit 1
+          fi
+
+          # Check if the description is at least 20 characters long
+          LENGTH=${#DESCRIPTION}
+          echo "📏 Description length: $LENGTH characters"
+
+          if [ "$LENGTH" -lt 20 ]; then
+            echo ""
+            echo "❌ ERROR: Your PR description is too short! ($LENGTH characters)"
+            echo ""
+            echo "👉 It must be at least 20 characters."
+            echo "   Please add more detail about what you changed."
+            echo ""
+            exit 1
+          fi
+
+          echo ""
+          echo "✅ PR description looks great! ($LENGTH characters)"
+          echo ""
